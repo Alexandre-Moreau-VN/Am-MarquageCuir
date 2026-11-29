@@ -83,19 +83,20 @@
 
       // frais de port : offerts a partir du seuil, sinon forfaitaires
       var liv = cfg.livraison || { seuil_eur: 80, frais_eur: 10 };
+      var prep = cfg.preparation ? cfg.preparation.montant : 0;
       var produit = total;
       // Le seuil est evalue sur le montant AVANT remise : sinon 10 plaques
       // a 8 EUR font 79,20 EUR apres -10 %, passent sous le seuil et
       // coutent 89 EUR, alors que 11 plaques coutent 86 EUR.
       var produitAvantRemise = unit * n;
       var frais = produitAvantRemise < liv.seuil_eur ? liv.frais_eur : 0;
-      var totalFinal = produit + frais;
+      var totalFinal = produit + frais + prep;
 
       priceEl.innerHTML = Math.round(totalFinal) + ' €<small>' +
         (frais ? 'dont ' + frais + ' € de port' : 'port inclus') + '</small>';
 
-      var txt = 'Surface : ' + fr(area, 1) + ' cm² · ' + paliers + ' palier' + (paliers > 1 ? 's' : '') +
-                ' · épaisseur ' + ep.label;
+      var txt = 'Préparation du motif ' + prep + ' € · Surface : ' + fr(area, 1) + ' cm² · ' +
+                paliers + ' palier' + (paliers > 1 ? 's' : '') + ' · épaisseur ' + ep.label;
       if (finition && finition.selectedIndex > 0) txt += ' · ' + finition.options[finition.selectedIndex].text;
       var opts = [];
       Array.prototype.forEach.call(box.querySelectorAll('[data-role="option"]'), function (c) {
@@ -123,6 +124,12 @@
         portEl.hidden = false;
       }
 
+      if (portEl && cfg.preparation) {
+        var sup = cfg.preparation.par_motif_sup;
+        var baseTxt = portEl.textContent;
+        portEl.textContent = baseTxt + ' Motif supplémentaire : +' + sup + ' €, précisé dans le devis.';
+      }
+
       if (mentionEl) {
         // le rappel des remises figure deja sous le champ Quantite :
         // ici on n'affiche que la remise reellement appliquee
@@ -140,7 +147,7 @@
         '&ep=' + encodeURIComponent(ep.label) +
         (finition && finition.selectedIndex > 0 ? '&fin=' + encodeURIComponent(finition.options[finition.selectedIndex].text) : '') +
         (opts.length ? '&opt=' + encodeURIComponent(opts.join(', ')) : '') +
-        (frais ? '&port=' + frais : '');
+        (frais ? '&port=' + frais : '') + (prep ? '&prep=' + prep : '');
       cta.href = '/pages/contact.html' + params;
     }
 

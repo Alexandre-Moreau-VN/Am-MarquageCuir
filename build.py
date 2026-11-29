@@ -501,7 +501,7 @@ def bloc_calculateur_plaques() -> str:
             '    <label class="calc-origine-option">\n'
             f'      <input type="radio" name="pl-epaisseur" value="{k}" data-role="epaisseur"{checked}>\n'
             f'      <span class="calc-origine-titre">Épaisseur {v["label"]}</span>\n'
-            f'      <span class="calc-origine-meta">dès {_fr_plaques(v["base"])} € · +{_fr_plaques(v["increment"])} € par palier</span>\n'
+            f'      <span class="calc-origine-meta">dès {_fr_plaques(v["base"] + (PLAQUES.get("preparation") or {}).get("montant", 0))} € · +{_fr_plaques(v["increment"])} € par palier</span>\n'
             '    </label>'
         )
     epaisseurs = '  <div class="calc-origines">\n' + "\n".join(radios) + '\n  </div>'
@@ -562,7 +562,7 @@ def bloc_calculateur_plaques() -> str:
             .replace("{{EPAISSEURS}}", epaisseurs)
             .replace("{{FINITIONS}}", finitions)
             .replace("{{OPTIONS}}", options)
-            .replace("{{PRIX_DEFAUT}}", _fr_plaques(first["base"]))
+            .replace("{{PRIX_DEFAUT}}", _fr_plaques(first["base"] + (PLAQUES.get("preparation") or {}).get("montant", 0)))
             .replace("{{REMISE_HINT}}", remise_hint)
             .replace("{{GRILLE}}", grille)
             .replace("{{PORT_TXT}}", port_txt))
@@ -664,7 +664,8 @@ def _bornes_prix_plaques():
     pas = PLAQUES["pas_cm2"]
     a_max = (PLAQUES["dimensions"]["max_mm"] / 10) ** 2
     paliers = max(1, __import__("math").ceil(a_max / pas))
-    bas = min(v["base"] for v in ep.values())
+    prep = (PLAQUES.get("preparation") or {}).get("montant", 0)
+    bas = min(v["base"] for v in ep.values()) + prep
     haut = max(v["base"] + v["increment"] * (paliers - 1) for v in ep.values())
     return bas, haut
 

@@ -64,7 +64,7 @@
           title: "Combien coûte une plaque gravée ?",
           boost: ["plaque", "plaques"],
           keywords: ["plaque", "boite aux lettres", "enseigne", "prix", "tarif"],
-          response: "Le prix d'une plaque dépend de sa **surface**, de l'**épaisseur** (2 ou 3 mm) et de la **finition**.\n\nLe calcul est automatique : indiquez vos dimensions en millimètres dans le calculateur de la page [Plaques gravées](/pages/plaques-laiton.html).\n\n• **À partir de 8 €** pour une petite plaque en 2 mm (10 € en 3 mm)\n• Le prix augmente par paliers de 6,5 cm²\n• **−10 % dès 10 plaques**, −20 % au-delà de 30\n• Frais de port et d'emballage : 10 € sous 80 € de plaques, offerts à partir de 80 €\n\nDimensions : de 5 × 5 mm à 250 × 250 mm."
+          response: "Le prix d'une plaque dépend de sa **surface**, de l'**épaisseur** (2 ou 3 mm) et de la **finition**.\n\nLe calcul est automatique : indiquez vos dimensions en millimètres dans le calculateur de la page [Plaques gravées](/pages/plaques-laiton.html).\n\n• **À partir de 18 €** port et préparation compris : 10 € de **préparation du motif** (une seule fois par commande, +5 € par motif supplémentaire) et 8 € pour une petite plaque en 2 mm (10 € en 3 mm)\n• Le prix augmente par paliers de 6,5 cm²\n• **−10 % dès 10 plaques**, −20 % au-delà de 30\n• Frais de port et d'emballage : 10 € sous 80 € de plaques, offerts à partir de 80 €\n\nDimensions : de 5 × 5 mm à 250 × 250 mm."
         },
         {
           id: "plaques-finitions",
