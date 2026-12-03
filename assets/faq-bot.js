@@ -46,6 +46,13 @@
           response: "Le choix dépend de votre usage et de votre budget :\n\n• 🟨 **Matoir Laiton (Pro)** :\n  - *Usage* : À froid (cuir tannage végétal humide) ou à chaud (tous cuirs, bois, carton, pain, etc.).\n  - *Avantages* : Indestructible, gravure très profonde, compatible avec fers à marquer et presses thermiques.\n• ⬜ **Tampon Acrylique (Éco)** :\n  - *Usage* : **À froid uniquement** sur cuir tannage végétal humide.\n  - *Méthode* : Utiliser exclusivement avec une presse (arbor press) ou un serre-joint.\n  - *Attention* : Ne jamais chauffer, et ne jamais frapper dessus avec un marteau au risque de le briser."
         },
         {
+          id: "cliche",
+          title: "Cliché laiton, matoir ou tampon : quelle différence ?",
+          boost: ["cliché", "cliche", "clichés"],
+          keywords: ["cliche laiton", "cliché laiton", "cliche", "matrice", "dorure", "foil", "packaging", "etiquette", "bouteille"],
+          response: "Les trois mots désignent le même objet : un bloc de laiton gravé en relief inversé, que l'on presse sur le support pour y laisser une empreinte.\n\n• **Matoir** : le mot des maroquiniers, quand l'outil se frappe au maillet.\n• **Tampon** : le mot courant, pour un usage à froid avec une encre.\n• **Cliché laiton** : le mot des imprimeurs et des doreurs, quand l'outil est monté sur une presse — le plus souvent pour une dorure à chaud, mais pas uniquement.\n\nNous fabriquons le même type d'outil, utilisable dans les trois cas : épaisseur adaptée à votre presse (10 mm et au-delà sur demande), taraudage optionnel en plusieurs diamètres.\n\nUsages : maroquinerie, étiquettes de bouteille de vin, packagings de luxe, cartonnage."
+        },
+        {
           id: "garantie",
           boost: ["garantie", "remboursement", "conformite", "defaut", "retour"],
           title: "Et si l'outil ne correspond pas à ce que j'attendais ?",
@@ -121,6 +128,13 @@
           title: "Brass vs Acrylic: how to choose?",
           keywords: ["brass", "acrylic", "material", "difference", "stamp", "engraving", "leather", "tanning", "veg-tan", "hot", "cold", "iron", "mark", "press"],
           response: "It depends on your application and budget:\n\n• 🟨 **Brass Stamp (Pro)**:\n  - *Usage* : Cold stamping (damp veg-tan leather) or hot embossing (all leathers, wood, paper, bread, etc.).\n  - *Advantages* : Indestructible, deep engraving, compatible with branding irons and heat presses.\n• ⬜ **Acrylic Stamp (Eco)**:\n  - *Usage* : **Cold stamping only** on damp veg-tan leather.\n  - *Method* : Always use with a clamp or arbor press.\n  - *Warning* : Never heat, and never strike with a hammer, as it will break the acrylic."
+        },
+        {
+          id: "cliche-en",
+          title: "Cliché laiton, matoir or stamp: what's the difference?",
+          boost: ["cliché", "cliche", "die"],
+          keywords: ["cliche", "cliché", "die", "block", "foil", "packaging", "label", "wine"],
+          response: "All three words describe the same object: a brass block engraved in reverse relief, pressed onto the material to leave an imprint.\n\n• **Matoir**: the leatherworker's word, when the tool is struck with a mallet.\n• **Stamp**: the everyday word, for cold marking with ink.\n• **Cliché laiton (brass die)**: the printer's and hot-foiler's word, when the tool is mounted on a press — usually for hot foil stamping, but not only.\n\nWe make the same type of tool for all three uses: thickness matched to your press (10 mm and above on request), optional threading in several diameters.\n\nUses: leather goods, wine bottle labels, luxury packaging, carton printing."
         },
         {
           id: "warranty",
