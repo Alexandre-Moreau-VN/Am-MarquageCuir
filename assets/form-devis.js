@@ -1,12 +1,12 @@
 /* Formulaire de devis — pré-remplissage depuis le calculateur.
    Le calculateur envoie : ?produit=…&l=…&h=…&qte=…&prix=…&ep=…
    Ce script remplit les champs cachés, affiche un récapitulatif
-   et bloque l'envoi si les fichiers dépassent la limite Netlify (8 Mo). */
+   et bloque l'envoi au-dela de 500 Ko (quota Netlify gratuit : 10 Mo par mois). */
 
 (function () {
   'use strict';
 
-  var MAX_OCTETS = 2 * 1024 * 1024;   // quota Netlify gratuit : 10 Mo/mois au total
+  var MAX_OCTETS = 500 * 1024;        // 500 Ko : quota Netlify gratuit de 10 Mo/mois
 
   function init() {
     var params = new URLSearchParams(window.location.search);
@@ -62,7 +62,7 @@
       }
     }
 
-    // Contrôle du poids total des fichiers (plafond maison 2 Mo (quota Netlify : 10 Mo/mois))
+    // Plafond maison a 500 Ko : le quota Netlify gratuit est de 10 Mo par mois
     var files = ['file1', 'file2', 'file3'].map(function (id) { return document.getElementById(id); });
     var note = document.getElementById('file-note');
     var submit = document.getElementById('submit-btn');
@@ -81,16 +81,18 @@
       if (total > MAX_OCTETS) {
         if (note) {
           note.innerHTML = '<strong style="color:#c0392b">Fichiers trop volumineux : ' +
-            mo.toFixed(1).replace('.', ',') + ' Mo</strong> — la limite est de 2 Mo au total. ' +
-            'Pour un fichier plus lourd, utilisez un lien SwissTransfer (gratuit, sans compte) ' +
-            'et collez-le dans le message.';
+            mo.toFixed(1).replace('.', ',') + ' Mo</strong> — la limite est de <strong>500 Ko</strong>. ' +
+            'Retirez le fichier pour envoyer votre demande, puis transmettez-le via ' +
+            '<a href="https://www.swisstransfer.com/fr" target="_blank" rel="noopener">SwissTransfer</a> ' +
+            'en collant le lien dans le message.';
         }
         if (submit) { submit.disabled = true; submit.style.opacity = '0.5'; }
       } else {
         if (note) {
-          note.innerHTML = 'Formats : PNG, JPG, PDF, AI, PSD, SVG, CDR — <strong>2 Mo maximum au total</strong>.' +
+          note.innerHTML = 'Formats : PNG, JPG, PDF, AI, PSD, SVG, CDR — <strong>500 Ko maximum</strong>.' +
             (n ? ' (' + mo.toFixed(1).replace('.', ',') + ' Mo)' : '') +
-            ' Fichier plus lourd ? Utilisez SwissTransfer et collez le lien dans le message.';
+            ' La pièce jointe est facultative : vous pouvez aussi nous l\'envoyer plus tard, ' +
+            'ou déposer un fichier plus lourd sur SwissTransfer et coller le lien.';
         }
         if (submit) { submit.disabled = false; submit.style.opacity = '1'; }
       }

@@ -1,12 +1,12 @@
 /* Quote form (EN) — prefill from the calculator.
    Le calculateur envoie : ?produit=…&l=…&h=…&qte=…&prix=…&ep=…
    Ce script remplit les champs cachés, affiche un récapitulatif
-   et bloque l'envoi si les fichiers dépassent la limite Netlify (8 Mo). */
+   and blocks sending above 500 KB (free Netlify quota: 10 MB per month). */
 
 (function () {
   'use strict';
 
-  var MAX_OCTETS = 2 * 1024 * 1024;   // quota Netlify gratuit : 10 Mo/mois au total
+  var MAX_OCTETS = 500 * 1024;   // quota Netlify gratuit : 10 Mo/mois au total
 
   function init() {
     var params = new URLSearchParams(window.location.search);
@@ -62,7 +62,7 @@
       }
     }
 
-    // Contrôle du poids total des fichiers (plafond maison 2 Mo (quota Netlify : 10 Mo/mois))
+    // 500 KB cap: free Netlify quota is 10 MB per month
     var files = ['file1', 'file2', 'file3'].map(function (id) { return document.getElementById(id); });
     var note = document.getElementById('file-note');
     var submit = document.getElementById('submit-btn');
@@ -81,16 +81,18 @@
       if (total > MAX_OCTETS) {
         if (note) {
           note.innerHTML = '<strong style="color:#c0392b">Files too large: ' +
-            mo.toFixed(1) + ' MB</strong> — the limit is 2 MB in total. ' +
-            'For a larger file, use a SwissTransfer link (free, no account) ' +
-            'and paste it in your message.';
+            mo.toFixed(1) + ' MB</strong> — the limit is <strong>500 KB</strong>. ' +
+            'Remove the file to send your request, then share it via ' +
+            '<a href="https://www.swisstransfer.com/en" target="_blank" rel="noopener">SwissTransfer</a> ' +
+            'and paste the link in your message.';
         }
         if (submit) { submit.disabled = true; submit.style.opacity = '0.5'; }
       } else {
         if (note) {
-          note.innerHTML = 'Formats : PNG, JPG, PDF, AI, PSD, SVG, CDR — <strong>2 Mo maximum au total</strong>.' +
-            (n ? ' (' + mo.toFixed(1) + ' Mo)' : '') +
-            ' Fichier plus lourd ? Utilisez SwissTransfer et collez le lien dans le message.';
+          note.innerHTML = 'Formats: PNG, JPG, PDF, AI, PSD, SVG, CDR — <strong>500 KB maximum</strong>.' +
+            (n ? ' (' + mo.toFixed(1) + ' MB)' : '') +
+            ' The attachment is optional: you can also send it later, ' +
+            'or upload a larger file to SwissTransfer and paste the link.';
         }
         if (submit) { submit.disabled = false; submit.style.opacity = '1'; }
       }
