@@ -70,13 +70,13 @@
       }
       var unit = ep.base + ep.increment * (paliers - 1) + suppFinition;
 
-      // options payantes (caches-vis)
+      var n = clamp(parseInt(qte.value, 10) || 1, 1, cfg.quantite_max || 250);
+
+      // options payantes (caches-vis) : prix par plaque, donc x quantite
       var suppOptions = 0;
       Array.prototype.forEach.call(box.querySelectorAll('[data-role="option"][data-price]'), function (c) {
-        if (c.checked) suppOptions += parseFloat(c.dataset.price) || 0;
+        if (c.checked) suppOptions += (parseFloat(c.dataset.price) || 0) * n;
       });
-
-      var n = clamp(parseInt(qte.value, 10) || 1, 1, cfg.quantite_max || 250);
 
       // remise progressive par tranche
       var seuils = (cfg.remises || []).slice().sort(function (a, b) { return a.a_partir_de - b.a_partir_de; });
