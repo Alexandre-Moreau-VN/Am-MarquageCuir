@@ -525,7 +525,11 @@ def bloc_calculateur_plaques() -> str:
         '    <label for="pl-adhesif">Adhésif double face (sans perçage)</label>\n'
         '    <input type="checkbox" id="pl-adhesif" data-role="option" data-label="avec adhésif double face">\n'
         '  </div>\n'
-        '  <p class="calc-hint-line">Nombre, position des trous et chanfrein : à définir ensemble lors du devis.</p>'
+        '  <div class="calc-row calc-row-check">\n'
+        '    <label for="pl-cachevis">Caches-vis <span class="calc-option-prix">+15 €</span></label>\n'
+        '    <input type="checkbox" id="pl-cachevis" data-role="option" data-price="15" data-label="avec caches-vis">\n'
+        '  </div>\n'
+        '  <p class="calc-hint-line">Nombre, position des trous et chanfrein : à définir ensemble lors du devis. Les caches-vis s\'utilisent avec les trous de fixation.</p>'
     )
 
     # grille

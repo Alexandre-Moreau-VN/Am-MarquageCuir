@@ -26,7 +26,14 @@
       r.addEventListener('change', function () { epaisseur = r.value; update(); });
     });
     Array.prototype.forEach.call(box.querySelectorAll('[data-role="option"]'), function (c) {
-      c.addEventListener('change', update);
+      c.addEventListener('change', function () {
+        // les caches-vis se posent sur des trous : on coche les trous automatiquement
+        if (c.id === 'pl-cachevis' && c.checked) {
+          var trous = box.querySelector('#pl-trous');
+          if (trous && !trous.checked) { trous.checked = true; }
+        }
+        update();
+      });
     });
     if (finition) finition.addEventListener('change', update);
     if (qte) qte.addEventListener('input', update);
@@ -63,6 +70,12 @@
       }
       var unit = ep.base + ep.increment * (paliers - 1) + suppFinition;
 
+      // options payantes (caches-vis)
+      var suppOptions = 0;
+      Array.prototype.forEach.call(box.querySelectorAll('[data-role="option"][data-price]'), function (c) {
+        if (c.checked) suppOptions += parseFloat(c.dataset.price) || 0;
+      });
+
       var n = clamp(parseInt(qte.value, 10) || 1, 1, cfg.quantite_max || 250);
 
       // remise progressive par tranche
@@ -90,7 +103,7 @@
       // coutent 89 EUR, alors que 11 plaques coutent 86 EUR.
       var produitAvantRemise = unit * n;
       var frais = produitAvantRemise < liv.seuil_eur ? liv.frais_eur : 0;
-      var totalFinal = produit + frais + prep;
+      var totalFinal = produit + frais + prep + suppOptions;
 
       priceEl.innerHTML = Math.round(totalFinal) + ' €<small>' +
         (frais ? 'dont ' + frais + ' € de port' : 'port inclus') + '</small>';

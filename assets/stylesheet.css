@@ -1178,3 +1178,16 @@ div.product-container details[open] summary::after {
   content: " ·";
   color: #cfcabf;
 }
+
+/* Prix affiche a cote d'une option du calculateur plaques */
+.calc-option-prix {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #eef4f0;
+  color: #4a6b58;
+  font-size: 0.82em;
+  font-weight: 700;
+  white-space: nowrap;
+}
