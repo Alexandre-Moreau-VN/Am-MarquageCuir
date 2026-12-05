@@ -173,35 +173,25 @@ tarteaucitron.user.googletagmanagerId = 'GTM-M5853GF7';
                         <label for="f-message">Votre projet *</label>
                         <textarea id="f-message" name="message" rows="6" required></textarea>
                     </div>
-                    <p class="file-note">
-                        <strong>La pièce jointe est facultative.</strong> Sans fichier, votre demande part
-                        quand même : nous vous répondons, et vous nous envoyez le visuel ensuite.
-                    </p>
-                    <div class="form-row">
-                        <label for="file1">Fichier 1 (logo, visuel)</label>
-                        <input type="file" id="file1" name="fichier1" accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg,.cdr" />
-                    </div>
-                    <div class="form-row">
-                        <label for="file2">Fichier 2</label>
-                        <input type="file" id="file2" name="fichier2" accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg,.cdr" />
-                    </div>
-                    <div class="form-row">
-                        <label for="file3">Fichier 3</label>
-                        <input type="file" id="file3" name="fichier3" accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg,.cdr" />
-                    </div>
-
-                    <p class="file-note" id="file-note">
-                        Formats : PNG, JPG, PDF, AI, PSD, SVG, CDR — <strong>500 Ko maximum</strong>.
-                        Fichier plus lourd ? Utilisez SwissTransfer et collez le lien dans le message.
-                    </p>
-
                     <div class="wetransfer-box">
-                        <strong>Votre fichier dépasse 2 Mo ?</strong>
+                        <strong>Vos fichiers : passez par SwissTransfer</strong>
                         <p>
-                            Utilisez <a href="https://www.swisstransfer.com/fr" target="_blank" rel="noopener">SwissTransfer</a>
-                            (gratuit, sans création de compte, jusqu'à 50 Go) : déposez votre fichier,
-                            copiez le lien généré, puis collez-le dans le champ « Votre projet » ci-dessus.
+                            Déposez votre logo ou votre visuel sur SwissTransfer (gratuit, sans compte,
+                            jusqu'à 50 Go), puis collez le lien ci-dessous. Formats acceptés :
+                            PNG, JPG, PDF, AI, PSD, SVG, CDR.
                         </p>
+                        <p style="margin-top:8px">
+                            <a class="calc-btn-main" style="display:inline-block;padding:9px 16px;border-radius:7px;text-decoration:none"
+                               href="https://www.swisstransfer.com/fr" target="_blank" rel="noopener">
+                               Ouvrir SwissTransfer ↗
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="f-lien">Lien vers vos fichiers (facultatif)</label>
+                        <input type="url" id="f-lien" name="lien_fichiers"
+                               placeholder="https://www.swisstransfer.com/d/..." />
                     </div>
 
                     <button type="submit" class="submit-btn" id="submit-btn">Envoyer ma demande</button>

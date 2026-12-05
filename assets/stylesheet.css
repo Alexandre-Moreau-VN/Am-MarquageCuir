@@ -1191,3 +1191,6 @@ div.product-container details[open] summary::after {
   font-weight: 700;
   white-space: nowrap;
 }
+
+/* Champ "lien vers vos fichiers" : pleine largeur */
+#f-lien { width: 100%; box-sizing: border-box; }

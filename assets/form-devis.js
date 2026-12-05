@@ -6,8 +6,7 @@
 (function () {
   'use strict';
 
-  var MAX_OCTETS = 500 * 1024;        // 500 Ko : quota Netlify gratuit de 10 Mo/mois
-
+  
   function init() {
     var params = new URLSearchParams(window.location.search);
     var produit = params.get('produit');
@@ -62,45 +61,6 @@
       }
     }
 
-    // Plafond maison a 500 Ko : le quota Netlify gratuit est de 10 Mo par mois
-    var files = ['file1', 'file2', 'file3'].map(function (id) { return document.getElementById(id); });
-    var note = document.getElementById('file-note');
-    var submit = document.getElementById('submit-btn');
-
-    function checkSize() {
-      var total = 0;
-      var n = 0;
-      files.forEach(function (input) {
-        if (input && input.files && input.files[0]) {
-          total += input.files[0].size;
-          n++;
-        }
-      });
-      var mo = (total / (1024 * 1024));
-
-      if (total > MAX_OCTETS) {
-        if (note) {
-          note.innerHTML = '<strong style="color:#c0392b">Fichiers trop volumineux : ' +
-            mo.toFixed(1).replace('.', ',') + ' Mo</strong> — la limite est de <strong>500 Ko</strong>. ' +
-            'Retirez le fichier pour envoyer votre demande, puis transmettez-le via ' +
-            '<a href="https://www.swisstransfer.com/fr" target="_blank" rel="noopener">SwissTransfer</a> ' +
-            'en collant le lien dans le message.';
-        }
-        if (submit) { submit.disabled = true; submit.style.opacity = '0.5'; }
-      } else {
-        if (note) {
-          note.innerHTML = 'Formats : PNG, JPG, PDF, AI, PSD, SVG, CDR — <strong>500 Ko maximum</strong>.' +
-            (n ? ' (' + mo.toFixed(1).replace('.', ',') + ' Mo)' : '') +
-            ' La pièce jointe est facultative : vous pouvez aussi nous l\'envoyer plus tard, ' +
-            'ou déposer un fichier plus lourd sur SwissTransfer et coller le lien.';
-        }
-        if (submit) { submit.disabled = false; submit.style.opacity = '1'; }
-      }
-    }
-
-    files.forEach(function (input) {
-      if (input) input.addEventListener('change', checkSize);
-    });
   }
 
   if (document.readyState === 'loading') {
