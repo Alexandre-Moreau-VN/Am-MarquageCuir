@@ -1197,12 +1197,4 @@ div.product-container details[open] summary::after {
 #f-lien { width: 100%; box-sizing: border-box; }
 
 /* Trombone devant le titre de l'encart fichiers */
-.wetransfer-box strong .icon-trombone,
-.icon-trombone {
-  width: 17px;
-  height: 17px;
-  vertical-align: -3px;
-  margin-right: 7px;
-  flex: none;
-  color: #5f7f6e;
-}
+.emoji-trombone { margin-right: 4px; }
