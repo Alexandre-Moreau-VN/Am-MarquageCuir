@@ -3,7 +3,7 @@
   "pas_cm2": 6.5,
   "dimensions": {
     "min_mm": 5,
-    "max_mm": 250
+    "max_mm": 300
   },
   "quantite_max": 250,
   "epaisseurs": {

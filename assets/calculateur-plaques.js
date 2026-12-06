@@ -21,6 +21,7 @@
 
     var epaisseur = Object.keys(cfg.epaisseurs)[0];
     var PAS = cfg.pas_cm2 || 6.5;
+    var MAX_MM = (cfg.dimensions && cfg.dimensions.max_mm) || 300;
 
     Array.prototype.forEach.call(box.querySelectorAll('[data-role="epaisseur"]'), function (r) {
       r.addEventListener('change', function () { epaisseur = r.value; update(); });
@@ -58,8 +59,8 @@
 
     function update() {
       var ep = cfg.epaisseurs[epaisseur];
-      var W = clamp(parseFloat(wNum.value) || 5, 5, 250);
-      var H = clamp(parseFloat(hNum.value) || 5, 5, 250);
+      var W = clamp(parseFloat(wNum.value) || 5, 5, MAX_MM);
+      var H = clamp(parseFloat(hNum.value) || 5, 5, MAX_MM);
       var area = (W / 10) * (H / 10);
 
       var paliers = Math.max(1, Math.ceil(area / PAS));
