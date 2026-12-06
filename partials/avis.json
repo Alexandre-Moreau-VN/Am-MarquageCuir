@@ -8,6 +8,14 @@
   },
   "laiton": [
     {
+      "auteur": "C. O.",
+      "contexte": "",
+      "source": "Retour reçu après livraison",
+      "texte": "J'ai bien reçu la frappe, c'est super, j'ai vraiment ce que j'attendais.",
+      "date": "décembre 2026",
+      "url": ""
+    },
+    {
       "auteur": "A. G.",
       "contexte": "",
       "source": "Retour reçu après livraison",
@@ -30,7 +38,9 @@
       "texte": "Merci pour votre rapidité, le rendu est vraiment super !",
       "date": "31 octobre 2026",
       "url": ""
-    },
+    }
+  ],
+  "archive": [
     {
       "auteur": "T. L.",
       "contexte": "",
