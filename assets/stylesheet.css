@@ -1198,3 +1198,11 @@ div.product-container details[open] summary::after {
 
 /* Trombone devant le titre de l'encart fichiers */
 .emoji-trombone { margin-right: 4px; }
+
+/* Vignette large : occupe toute la largeur de la grille */
+.calc-hero-media .img-group .img-wide {
+  grid-column: 1 / -1;
+}
+.calc-hero-media .img-group .img-wide img {
+  aspect-ratio: 3 / 2;
+}
