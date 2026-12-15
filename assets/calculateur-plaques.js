@@ -51,6 +51,20 @@
     link(hRange, hNum);
 
     function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    // Chanfrein : le travail suit le perimetre, pas la surface.
+    function prixChanfrein(W, H) {
+      var c = cfg.chanfrein;
+      if (!c) return 0;
+      var perimetre = 2 * (W + H) / 10;                 // en cm
+      var tranches = Math.ceil(perimetre / (c.tranche_cm || 10));
+      return Math.max(c.minimum || 0, tranches * (c.par_tranche || 1));
+    }
+    function frPrix(v) {
+      return (Math.round(v * 100) % 100 === 0)
+        ? String(Math.round(v))
+        : v.toFixed(2).replace('.', ',');
+    }
     function fr(v, dec) {
       var s = Number(v).toFixed(dec === undefined ? 1 : dec);
       if (dec === undefined) s = s.replace(/\.0$/, '');
@@ -73,10 +87,16 @@
 
       var n = clamp(parseInt(qte.value, 10) || 1, 1, cfg.quantite_max || 250);
 
-      // options payantes (caches-vis) : prix par plaque, donc x quantite
+      // options payantes, prix par plaque : caches-vis (forfait) et chanfrein
+      // (selon le perimetre, recalcule a chaque changement de dimensions)
       var suppOptions = 0;
-      Array.prototype.forEach.call(box.querySelectorAll('[data-role="option"][data-price]'), function (c) {
-        if (c.checked) suppOptions += (parseFloat(c.dataset.price) || 0) * n;
+      var chanfreinPrix = prixChanfrein(W, H);
+      var chanfreinBadge = box.querySelector('[data-role="prix-chanfrein"]');
+      if (chanfreinBadge) chanfreinBadge.textContent = '+' + frPrix(chanfreinPrix) + ' €';
+      Array.prototype.forEach.call(box.querySelectorAll('[data-role="option"]'), function (c) {
+        if (!c.checked) return;
+        if (c.dataset.price) suppOptions += (parseFloat(c.dataset.price) || 0) * n;
+        if (c.dataset.chanfrein) suppOptions += chanfreinPrix * n;
       });
 
       // remise progressive par tranche

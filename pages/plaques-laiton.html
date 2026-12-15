@@ -204,7 +204,7 @@ tarteaucitron.user.googletagmanagerId = 'GTM-M5853GF7';
           <div class="calc-hero-buy">
             <!-- CALC-PLAQUES:START -->
 <!-- Calculateur plaques — genere par build.py depuis partials/calculateur-plaques.html + partials/plaques.json -->
-<div class="calc-box calc-plaques" data-plaques="{&quot;_comment&quot;: &quot;Tarifs des plaques graves en laiton. Source unique : modifier ici, puis python3 build.py&quot;, &quot;pas_cm2&quot;: 6.5, &quot;dimensions&quot;: {&quot;min_mm&quot;: 5, &quot;max_mm&quot;: 300}, &quot;quantite_max&quot;: 250, &quot;epaisseurs&quot;: {&quot;2mm&quot;: {&quot;label&quot;: &quot;2 mm&quot;, &quot;base&quot;: 8, &quot;increment&quot;: 1.5}, &quot;3mm&quot;: {&quot;label&quot;: &quot;3 mm&quot;, &quot;base&quot;: 10, &quot;increment&quot;: 3}}, &quot;finitions&quot;: [{&quot;id&quot;: &quot;brosse&quot;, &quot;label&quot;: &quot;Brossé (standard)&quot;, &quot;supplement_palier&quot;: 0}, {&quot;id&quot;: &quot;poli&quot;, &quot;label&quot;: &quot;Poli&quot;, &quot;supplement_palier&quot;: 1}, {&quot;id&quot;: &quot;antique&quot;, &quot;label&quot;: &quot;Antique brass&quot;, &quot;supplement_palier&quot;: 1}], &quot;remises&quot;: [{&quot;a_partir_de&quot;: 10, &quot;taux&quot;: 0.1}, {&quot;a_partir_de&quot;: 31, &quot;taux&quot;: 0.2}], &quot;livraison&quot;: {&quot;seuil_eur&quot;: 80, &quot;frais_eur&quot;: 10, &quot;libelle&quot;: &quot;frais de port et d'emballage&quot;}, &quot;preparation&quot;: {&quot;montant&quot;: 10, &quot;par_motif_sup&quot;: 5, &quot;libelle&quot;: &quot;Préparation du motif&quot;}}">
+<div class="calc-box calc-plaques" data-plaques="{&quot;_comment&quot;: &quot;Tarifs des plaques graves en laiton. Source unique : modifier ici, puis python3 build.py&quot;, &quot;pas_cm2&quot;: 6.5, &quot;dimensions&quot;: {&quot;min_mm&quot;: 5, &quot;max_mm&quot;: 300}, &quot;quantite_max&quot;: 250, &quot;epaisseurs&quot;: {&quot;2mm&quot;: {&quot;label&quot;: &quot;2 mm&quot;, &quot;base&quot;: 8, &quot;increment&quot;: 1.5}, &quot;3mm&quot;: {&quot;label&quot;: &quot;3 mm&quot;, &quot;base&quot;: 10, &quot;increment&quot;: 3}}, &quot;finitions&quot;: [{&quot;id&quot;: &quot;brosse&quot;, &quot;label&quot;: &quot;Brossé (standard)&quot;, &quot;supplement_palier&quot;: 0}, {&quot;id&quot;: &quot;poli&quot;, &quot;label&quot;: &quot;Poli&quot;, &quot;supplement_palier&quot;: 1}, {&quot;id&quot;: &quot;antique&quot;, &quot;label&quot;: &quot;Antique brass&quot;, &quot;supplement_palier&quot;: 1}], &quot;remises&quot;: [{&quot;a_partir_de&quot;: 10, &quot;taux&quot;: 0.1}, {&quot;a_partir_de&quot;: 31, &quot;taux&quot;: 0.2}], &quot;livraison&quot;: {&quot;seuil_eur&quot;: 80, &quot;frais_eur&quot;: 10, &quot;libelle&quot;: &quot;frais de port et d'emballage&quot;}, &quot;preparation&quot;: {&quot;montant&quot;: 10, &quot;par_motif_sup&quot;: 5, &quot;libelle&quot;: &quot;Préparation du motif&quot;}, &quot;chanfrein&quot;: {&quot;minimum&quot;: 1.5, &quot;tranche_cm&quot;: 10, &quot;par_tranche&quot;: 1}}">
   <h3 class="calc-title">Calculez le prix de votre plaque</h3>
   <p class="calc-fabrication"><span aria-hidden="true">🇫🇷</span> Fabriqué en France, dans notre atelier</p>
 
@@ -248,8 +248,8 @@ tarteaucitron.user.googletagmanagerId = 'GTM-M5853GF7';
     <input type="checkbox" id="pl-trous" data-role="option" data-label="avec trous">
   </div>
   <div class="calc-row calc-row-check">
-    <label for="pl-chanfrein">Chanfrein</label>
-    <input type="checkbox" id="pl-chanfrein" data-role="option" data-label="avec chanfrein">
+    <label for="pl-chanfrein">Chanfrein <span class="calc-option-prix" data-role="prix-chanfrein">+1,50 €</span></label>
+    <input type="checkbox" id="pl-chanfrein" data-role="option" data-chanfrein="1" data-label="avec chanfrein">
   </div>
   <div class="calc-row calc-row-check">
     <label for="pl-adhesif">Adhésif double face (sans perçage)</label>
@@ -259,7 +259,7 @@ tarteaucitron.user.googletagmanagerId = 'GTM-M5853GF7';
     <label for="pl-cachevis">Caches-vis (4 par plaque) <span class="calc-option-prix">+15 €/plaque</span></label>
     <input type="checkbox" id="pl-cachevis" data-role="option" data-price="15" data-label="avec caches-vis">
   </div>
-  <p class="calc-hint-line">Nombre, position des trous et chanfrein : à définir ensemble lors du devis. Les caches-vis s'utilisent avec les trous de fixation, 4 par plaque.</p>
+  <p class="calc-hint-line">Nombre et position des trous : à définir ensemble lors du devis. Les caches-vis s'utilisent avec les trous de fixation, 4 par plaque.</p>
 
   <div class="calc-row">
     <label for="pl-qte">Quantité</label>
@@ -377,7 +377,11 @@ tarteaucitron.user.googletagmanagerId = 'GTM-M5853GF7';
                     angles chanfreinés, découpe libre. Pour une forme particulière, indiquez-le dans votre message :
                     le prix est confirmé sur devis.</p>
                 <p><strong>Options incluses, sans supplément</strong> : trous de fixation (nombre et position
-                    à définir ensemble), chanfrein, adhésif double face.</p>
+                    à définir ensemble), adhésif double face.</p>
+
+                <p><strong>Chanfrein</strong> : <strong>à partir de 1,50 € par plaque</strong>, selon le périmètre —
+                    1 € par tranche de 10 cm de bord. Exemples : 1,50 € pour 40 × 10 mm, 4 € pour 100 × 80 mm,
+                    12 € pour 300 × 300 mm.</p>
                 <p><em>L'adhésif convient aux supports lisses et propres (métal, verre, bois poncé,
                     plastique rigide). Sur un mur irrégulier, extérieur ou humide, les trous restent
                     plus sûrs.</em></p>

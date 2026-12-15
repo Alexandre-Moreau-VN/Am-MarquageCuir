@@ -54,5 +54,10 @@
     "montant": 10,
     "par_motif_sup": 5,
     "libelle": "Préparation du motif"
+  },
+  "chanfrein": {
+    "minimum": 1.5,
+    "tranche_cm": 10,
+    "par_tranche": 1
   }
 }

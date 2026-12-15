@@ -518,8 +518,8 @@ def bloc_calculateur_plaques() -> str:
         '    <input type="checkbox" id="pl-trous" data-role="option" data-label="avec trous">\n'
         '  </div>\n'
         '  <div class="calc-row calc-row-check">\n'
-        '    <label for="pl-chanfrein">Chanfrein</label>\n'
-        '    <input type="checkbox" id="pl-chanfrein" data-role="option" data-label="avec chanfrein">\n'
+        '    <label for="pl-chanfrein">Chanfrein <span class="calc-option-prix" data-role="prix-chanfrein">+1,50 €</span></label>\n'
+        '    <input type="checkbox" id="pl-chanfrein" data-role="option" data-chanfrein="1" data-label="avec chanfrein">\n'
         '  </div>\n'
         '  <div class="calc-row calc-row-check">\n'
         '    <label for="pl-adhesif">Adhésif double face (sans perçage)</label>\n'
@@ -529,7 +529,7 @@ def bloc_calculateur_plaques() -> str:
         '    <label for="pl-cachevis">Caches-vis (4 par plaque) <span class="calc-option-prix">+15 €/plaque</span></label>\n'
         '    <input type="checkbox" id="pl-cachevis" data-role="option" data-price="15" data-label="avec caches-vis">\n'
         '  </div>\n'
-        '  <p class="calc-hint-line">Nombre, position des trous et chanfrein : à définir ensemble lors du devis. Les caches-vis s\'utilisent avec les trous de fixation, 4 par plaque.</p>'
+        '  <p class="calc-hint-line">Nombre et position des trous : à définir ensemble lors du devis. Les caches-vis s\'utilisent avec les trous de fixation, 4 par plaque.</p>'
     )
 
     # grille
