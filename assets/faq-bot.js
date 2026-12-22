@@ -76,8 +76,8 @@
         {
           id: "plaques-finitions",
           title: "Quelles finitions, quelles options pour une plaque ?",
-          boost: ["plaque", "plaques"],
-          keywords: ["finition", "finition plaque", "poli", "brosse", "antique", "brass", "trous", "chanfrein", "epaisseur", "forme sur mesure"],
+          boost: ["plaque", "plaques", "chanfrein", "caches vis", "caches-vis", "gravure noircie"],
+          keywords: ["finition", "finition plaque", "option", "options", "poli", "brosse", "antique", "brass", "trous", "chanfrein", "caches vis", "cache vis", "gravure noircie", "noircie", "adhesif", "epaisseur", "forme sur mesure"],
           response: "**Trois finitions** : brossé (standard, inclus), poli (brillant, effet miroir) et antique brass (aspect vieilli). Les deux dernières ajoutent +1 € par palier.\n\n**Deux épaisseurs** : 3 mm (standard) ou 2 mm.\n\n**Options incluses, sans supplément** : trous de fixation et **adhésif double face** (pour fixer sans perçage). L'adhésif convient aux supports lisses et propres ; sur un mur irrégulier ou en extérieur, les trous restent plus sûrs.\n\n**Options payantes** : les **caches-vis** (15 € par plaque, un jeu de 4) masquent les têtes de vis ; le **chanfrein** coûte à partir de 1,50 € par plaque, selon le périmètre (1 € par tranche de 10 cm de bord).\n\n**Formes** : toutes les formes sont réalisées sur mesure — rectangulaire, angles chanfreinés, découpe libre. Pour une forme particulière, indiquez-le dans votre message."
         },
         {
@@ -153,23 +153,23 @@
         {
           id: "plates-price",
           title: "How much does an engraved plate cost?",
-          boost: ["plate", "plates"],
-          keywords: ["plate", "door plate", "letterbox", "price", "quote"],
-          response: "The price of a plate depends on its **surface area**, its **thickness** (2 or 3 mm) and the **finish**.\n\nThe calculator does the maths: enter your dimensions in millimetres on the [Engraved plates](/pages/plaques-laiton.html) page.\n\n• **From €8** for a small 2 mm plate (€10 in 3 mm)\n• The price rises in steps of 6.5 cm²\n• **−10 % from 10 plates**, −20 % above 30\n• Shipping and packaging: €10 below €80 of plates, free from €80\n\nSizes: from 5 × 5 mm to 300 × 300 mm."
+          boost: ["plate", "plates", "plaque", "plaques"],
+          keywords: ["plate", "plaque", "door plate", "letterbox", "price", "cost", "how much", "quote"],
+          response: "The price of a plate depends on its **surface area**, its **thickness** (2 or 3 mm) and the **finish**.\n\nThe calculator does the maths: enter your dimensions in millimetres on the [Engraved brass plaques](/pages/brass-plaques-en.html) page.\n\n• **From €18** shipping and setup included: €10 **artwork setup** (once per order, +€5 per additional design) and €8 for a small 2 mm plate (€10 in 3 mm)\n• The price rises in steps of 6.5 cm²\n• **−10% from 10 plates**, −20% above 30\n• Shipping and packaging: €10 below €80 of plates, free from €80\n\nSizes: from 5 × 5 mm to 300 × 300 mm."
         },
         {
           id: "plates-finish",
           title: "Which finishes and options are available?",
-          boost: ["plate", "plates"],
-          keywords: ["finish", "polished", "brushed", "antique", "holes", "chamfer", "thickness", "shape"],
-          response: "**Three finishes**: brushed (standard, included), polished (mirror-like) and antique brass (aged patina). The last two add +1 € per price step.\n\n**Two thicknesses**: 3 mm (standard) or 2 mm.\n\n**Included at no extra cost**: fixing holes and chamfer. Their number and position are agreed together at the quote stage.\n\n**Shapes**: every shape is made to measure — rectangular, chamfered corners, free form. Just tell us in your message."
+          boost: ["plate", "plates", "plaque", "plaques", "chamfer", "screw caps", "blackened"],
+          keywords: ["finish", "option", "options", "polished", "brushed", "antique", "holes", "chamfer", "screw caps", "screw", "caps", "blackened", "adhesive", "thickness", "shape"],
+          response: "**Three finishes**: brushed (standard, included), polished (mirror-like) and antique brass (aged patina). The last two add +1 € per price step.\n\n**Two thicknesses**: 3 mm (standard) or 2 mm.\n\n**Included at no extra cost**: fixing holes (number and position agreed together at the quote stage) and double-sided adhesive.\n\n**Paid options**: **screw caps** (€15 per plate, a set of 4) to hide the screws on plates with holes; **chamfer** from €1.50 per plate, according to the perimeter (€1 per 10 cm of edge); **blackened engraving** on request, priced in the quote.\n\n**Shapes**: every shape is made to measure — rectangular, chamfered corners, free form. Just tell us in your message."
         },
         {
           id: "plates-order",
           title: "How do I order a plate and how long does it take?",
-          boost: ["plate", "plates"],
+          boost: ["plate", "plates", "plaque", "plaques"],
           keywords: ["lead time", "how to order", "order a plate", "proof", "approval", "file", "discount", "quantity"],
-          response: "**How to order:**\n\n1. Enter your dimensions in the [calculator](/pages/plaques-laiton.html).\n2. Send us your text or file (AI, SVG, PDF, CDR, or high-resolution JPG/PNG).\n3. You receive **a proof and a quote within 24 hours**.\n4. Production starts once you approve the proof.\n\n**Lead times**: 2 to 4 working days of production, 5 to 7 working days in total. Larger runs are scheduled according to our production plan.\n\nAll plates are **made in France**."
+          response: "**How to order:**\n\n1. Enter your dimensions in the [calculator](/pages/brass-plaques-en.html).\n2. Send us your text or file (AI, SVG, PDF, CDR, or high-resolution JPG/PNG).\n3. You receive **a proof and a quote within 24 hours**.\n4. Production starts once you approve the proof.\n\n**Lead times**: 2 to 4 working days of production, 5 to 7 working days in total. Larger runs are scheduled according to our production plan.\n\nAll plates are **made in France**."
         },
         {
           id: "contact",
