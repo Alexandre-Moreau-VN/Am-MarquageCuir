@@ -22,17 +22,20 @@
     {
       "id": "brosse",
       "label": "Brossé (standard)",
-      "supplement_palier": 0
+      "supplement_palier": 0,
+      "label_en": "Brushed (standard)"
     },
     {
       "id": "poli",
       "label": "Poli",
-      "supplement_palier": 1
+      "supplement_palier": 1,
+      "label_en": "Polished"
     },
     {
       "id": "antique",
       "label": "Antique brass",
-      "supplement_palier": 1
+      "supplement_palier": 1,
+      "label_en": "Antique brass"
     }
   ],
   "remises": [
@@ -48,12 +51,15 @@
   "livraison": {
     "seuil_eur": 80,
     "frais_eur": 10,
-    "libelle": "frais de port et d'emballage"
+    "libelle": "frais de port et d'emballage",
+    "libelle_en": "shipping and packaging"
   },
   "preparation": {
     "montant": 10,
     "par_motif_sup": 5,
-    "libelle": "Préparation du motif"
+    "libelle": "Préparation du motif",
+    "libelle_en": "Artwork setup",
+    "par_motif_sup_libelle_en": "additional design"
   },
   "chanfrein": {
     "minimum": 1.5,

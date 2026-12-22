@@ -472,6 +472,7 @@ def inject_avis() -> None:
 
 PLAQUES = json.loads((ROOT / "partials" / "plaques.json").read_text(encoding="utf-8"))
 PLAQUES_TPL = (ROOT / "partials" / "calculateur-plaques.html").read_text(encoding="utf-8")
+PLAQUES_TPL_EN = (ROOT / "partials" / "calculateur-plaques-en.html").read_text(encoding="utf-8")
 PLAQUES_PAGE = "pages/plaques-laiton.html"
 CALC_PLAQUES_START = "<!-- CALC-PLAQUES:START -->"
 CALC_PLAQUES_END = "<!-- CALC-PLAQUES:END -->"
@@ -482,16 +483,24 @@ def _fr_plaques(v) -> str:
     return s.replace(".", ",")
 
 
-def _port_txt() -> str:
+def _port_txt(lang: str = "fr") -> str:
     liv = PLAQUES.get("livraison") or {}
+    if lang == "en":
+        return ("<strong>%s €</strong> for orders under %s €, "
+                "<strong>free from %s €</strong>") % (
+            _fr_plaques(liv.get("frais_eur", 10)), liv.get("seuil_eur", 80), liv.get("seuil_eur", 80))
     return ("<strong>%s €</strong> pour toute commande inférieure à %s €, "
             "<strong>offerts à partir de %s €</strong>") % (
         _fr_plaques(liv.get("frais_eur", 10)), liv.get("seuil_eur", 80), liv.get("seuil_eur", 80))
 
 
-def bloc_calculateur_plaques() -> str:
+def bloc_calculateur_plaques(lang: str = "fr") -> str:
+    en = lang == "en"
     ep = PLAQUES["epaisseurs"]
     pas = PLAQUES["pas_cm2"]
+
+    def nb(v):
+        return _fr_plaques(v).replace(",", ".") if en else _fr_plaques(v)
 
     # radios d'epaisseur
     radios = []
@@ -500,37 +509,44 @@ def bloc_calculateur_plaques() -> str:
         radios.append(
             '    <label class="calc-origine-option">\n'
             f'      <input type="radio" name="pl-epaisseur" value="{k}" data-role="epaisseur"{checked}>\n'
-            f'      <span class="calc-origine-titre">Épaisseur {v["label"]}</span>\n'
-            f'      <span class="calc-origine-meta">dès {_fr_plaques(v["base"] + (PLAQUES.get("preparation") or {}).get("montant", 0))} € · +{_fr_plaques(v["increment"])} € par palier</span>\n'
+            f'      <span class="calc-origine-titre">{"Thickness" if en else "Épaisseur"} {v["label"]}</span>\n'
+            f'      <span class="calc-origine-meta">{"from" if en else "dès"} {nb(v["base"] + (PLAQUES.get("preparation") or {}).get("montant", 0))} € · +{nb(v["increment"])} € {"per step" if en else "par palier"}</span>\n'
             '    </label>'
         )
     epaisseurs = '  <div class="calc-origines">\n' + "\n".join(radios) + '\n  </div>'
 
     # finitions
     finitions = "\n".join(
-        f'      <option value="{f["id"]}">{f["label"]}</option>' for f in PLAQUES["finitions"]
+        f'      <option value="{f["id"]}">{f.get("label_en", f["label"]) if en else f["label"]}</option>'
+        for f in PLAQUES["finitions"]
     )
 
     # options
-    options = (
+    if en:
+        opts = [
+            ("pl-trous", "Mounting holes", '', '', "with holes"),
+            ("pl-chanfrein", "Chamfer", ' <span class="calc-option-prix" data-role="prix-chanfrein">+1.50 €</span>', ' data-chanfrein="1"', "with chamfer"),
+            ("pl-adhesif", "Double-sided adhesive (no drilling)", '', '', "with double-sided adhesive"),
+            ("pl-cachevis", "Screw caps (4 per plate)", ' <span class="calc-option-prix">+15 €/plate</span>', ' data-price="15"', "with screw caps"),
+        ]
+        hint = ("Number and position of holes: to be agreed when we quote. Screw caps go with mounting holes,"
+                " 4 per plate.")
+    else:
+        opts = [
+            ("pl-trous", "Trous de fixation", '', '', "avec trous"),
+            ("pl-chanfrein", "Chanfrein", ' <span class="calc-option-prix" data-role="prix-chanfrein">+1,50 €</span>', ' data-chanfrein="1"', "avec chanfrein"),
+            ("pl-adhesif", "Adhésif double face (sans perçage)", '', '', "avec adhésif double face"),
+            ("pl-cachevis", "Caches-vis (4 par plaque)", ' <span class="calc-option-prix">+15 €/plaque</span>', ' data-price="15"', "avec caches-vis"),
+        ]
+        hint = ("Nombre et position des trous : à définir ensemble lors du devis. Les caches-vis s'utilisent avec"
+                " les trous de fixation, 4 par plaque.")
+    options = "".join(
         '  <div class="calc-row calc-row-check">\n'
-        '    <label for="pl-trous">Trous de fixation</label>\n'
-        '    <input type="checkbox" id="pl-trous" data-role="option" data-label="avec trous">\n'
+        f'    <label for="{i}">{lab}{prix}</label>\n'
+        f'    <input type="checkbox" id="{i}" data-role="option"{extra} data-label="{dl}">\n'
         '  </div>\n'
-        '  <div class="calc-row calc-row-check">\n'
-        '    <label for="pl-chanfrein">Chanfrein <span class="calc-option-prix" data-role="prix-chanfrein">+1,50 €</span></label>\n'
-        '    <input type="checkbox" id="pl-chanfrein" data-role="option" data-chanfrein="1" data-label="avec chanfrein">\n'
-        '  </div>\n'
-        '  <div class="calc-row calc-row-check">\n'
-        '    <label for="pl-adhesif">Adhésif double face (sans perçage)</label>\n'
-        '    <input type="checkbox" id="pl-adhesif" data-role="option" data-label="avec adhésif double face">\n'
-        '  </div>\n'
-        '  <div class="calc-row calc-row-check">\n'
-        '    <label for="pl-cachevis">Caches-vis (4 par plaque) <span class="calc-option-prix">+15 €/plaque</span></label>\n'
-        '    <input type="checkbox" id="pl-cachevis" data-role="option" data-price="15" data-label="avec caches-vis">\n'
-        '  </div>\n'
-        '  <p class="calc-hint-line">Nombre et position des trous : à définir ensemble lors du devis. Les caches-vis s\'utilisent avec les trous de fixation, 4 par plaque.</p>'
-    )
+        for i, lab, prix, extra, dl in opts
+    ) + f'  <p class="calc-hint-line">{hint}</p>'
 
     # grille
     first = ep[list(ep.keys())[0]]
@@ -538,61 +554,72 @@ def bloc_calculateur_plaques() -> str:
     rows = [f'      <tr><th>Surface</th>{entetes}</tr>']
     for i in range(8):
         lo, hi = i * pas, (i + 1) * pas
-        label = ("Jusqu'à " + _fr_plaques(hi) + " cm²") if i == 0 else (_fr_plaques(lo) + " à " + _fr_plaques(hi) + " cm²")
+        if en:
+            label = ("Up to " + nb(hi) + " cm²") if i == 0 else (nb(lo) + " to " + nb(hi) + " cm²")
+        else:
+            label = ("Jusqu'à " + _fr_plaques(hi) + " cm²") if i == 0 else (_fr_plaques(lo) + " à " + _fr_plaques(hi) + " cm²")
         cells = "".join(
-            f'<td>{_fr_plaques(ep[k]["base"] + ep[k]["increment"] * i)} €</td>' for k in ep
+            f'<td>{nb(ep[k]["base"] + ep[k]["increment"] * i)} €</td>' for k in ep
         )
         rows.append(f'      <tr><td>{label}</td>{cells}</tr>')
-    cells = "".join(f'<td>+{_fr_plaques(ep[k]["increment"])} € / {_fr_plaques(pas)} cm²</td>' for k in ep)
-    rows.append(f'      <tr><td>Au-delà</td>{cells}</tr>')
+    cells = "".join(f'<td>+{nb(ep[k]["increment"])} € / {nb(pas)} cm²</td>' for k in ep)
+    rows.append(f'      <tr><td>{"Beyond" if en else "Au-delà"}</td>{cells}</tr>')
     grille = ('    <table>\n' + "\n".join(rows) + '\n    </table>')
 
     rem = sorted(PLAQUES.get("remises", []), key=lambda r: r["a_partir_de"])
     hint = []
     for i, r in enumerate(rem):
         pct = int(round(r["taux"] * 100))
-        if i == 0:
+        if en:
+            hint.append(f'−{pct}% from {r["a_partir_de"]} plates' if i == 0
+                        else f'−{pct}% above {r["a_partir_de"] - 1}')
+        elif i == 0:
             hint.append(f'−{pct} % dès {r["a_partir_de"]} plaques')
         else:
             hint.append(f'−{pct} % au-delà de {r["a_partir_de"] - 1}')
     remise_hint = " · ".join(hint)
 
-    port_txt = _port_txt()
+    port_txt = _port_txt(lang)
 
     data = json.dumps(PLAQUES, ensure_ascii=False).replace('"', "&quot;")
 
-    html = (PLAQUES_TPL
+    html = ((PLAQUES_TPL_EN if en else PLAQUES_TPL)
             .replace("{{DATA}}", data)
             .replace("{{EPAISSEURS}}", epaisseurs)
             .replace("{{FINITIONS}}", finitions)
             .replace("{{OPTIONS}}", options)
-            .replace("{{PRIX_DEFAUT}}", _fr_plaques(first["base"] + (PLAQUES.get("preparation") or {}).get("montant", 0)))
+            .replace("{{PRIX_DEFAUT}}", nb(first["base"] + (PLAQUES.get("preparation") or {}).get("montant", 0)))
             .replace("{{REMISE_HINT}}", remise_hint)
             .replace("{{GRILLE}}", grille)
             .replace("{{PORT_TXT}}", port_txt))
     return f"{CALC_PLAQUES_START}\n{html}\n{CALC_PLAQUES_END}"
 
 
+PLAQUES_PAGES = [("pages/plaques-laiton.html", "fr"), ("pages/brass-plaques-en.html", "en")]
+
+
 def inject_calculateur_plaques() -> None:
-    page = ROOT / PLAQUES_PAGE
-    if not page.exists():
-        print("  ! page plaques absente")
-        return
-    text = page.read_text(encoding="utf-8")
-    bloc = bloc_calculateur_plaques()
-    pattern = re.compile(re.escape(CALC_PLAQUES_START) + r".*?" + re.escape(CALC_PLAQUES_END), re.DOTALL)
-    if pattern.search(text):
-        text = pattern.sub(lambda m: bloc, text, count=1)
-    else:
-        anchor = text.find('<div class="calc-hero-buy">')
-        if anchor == -1:
-            print("  ! ancre calculee introuvable")
-            return
-        end = text.find('>', anchor) + 1
-        text = text[:end] + "\n" + bloc + text[end:]
-    text = text.replace("{{PORT_TXT}}", _port_txt())
-    page.write_text(text, encoding="utf-8")
-    print("  +", PLAQUES_PAGE, "(calculateur plaques)")
+    for rel, lang in PLAQUES_PAGES:
+        page = ROOT / rel
+        if not page.exists():
+            if lang == "fr":
+                print("  ! page plaques absente")
+            continue
+        text = page.read_text(encoding="utf-8")
+        bloc = bloc_calculateur_plaques(lang)
+        pattern = re.compile(re.escape(CALC_PLAQUES_START) + r".*?" + re.escape(CALC_PLAQUES_END), re.DOTALL)
+        if pattern.search(text):
+            text = pattern.sub(lambda m: bloc, text, count=1)
+        else:
+            anchor = text.find('<div class="calc-hero-buy">')
+            if anchor == -1:
+                print("  ! ancre calculee introuvable")
+                continue
+            end = text.find('>', anchor) + 1
+            text = text[:end] + "\n" + bloc + text[end:]
+        text = text.replace("{{PORT_TXT}}", _port_txt(lang))
+        page.write_text(text, encoding="utf-8")
+        print("  +", rel, "(calculateur plaques)")
 
 
 
@@ -720,6 +747,16 @@ def inject_jsonld_produit() -> None:
                             "plaque de porte, boîte aux lettres. Épaisseur 3 ou 2 mm, toutes formes sur mesure.")
         _write_jsonld(page, d, FIL_ARIANE["pages/plaques-laiton.html"])
 
+    page_en = ROOT / "pages/brass-plaques-en.html"
+    if page_en.exists():
+        bas, haut = _bornes_prix_plaques()
+        d = _jsonld_offre(bas, haut, "https://am-outilscuir.com/pages/brass-plaques-en.html")
+        d["name"] = "Custom engraved brass plaque"
+        d["image"] = "https://am-outilscuir.com/assets/img-plaques/plaques2.webp"
+        d["description"] = ("Solid brass plaque engraved to order: branding, professional plaques, "
+                            "door plates, letterboxes. 3 or 2 mm thick, any shape made to measure.")
+        _write_jsonld(page_en, d, "Engraved brass plaques")
+
 
 def _fil_ariane(nom: str, url: str) -> dict:
     return {
@@ -769,6 +806,8 @@ LANG_PAIRS = {
     "index-en.html": ("/", "EN", "FR", "Version française"),
     "pages/marquage.html": ("/pages/leather-stamps-en.html", "FR", "EN", "English version"),
     "pages/leather-stamps-en.html": ("/pages/marquage.html", "EN", "FR", "Version française"),
+    "pages/plaques-laiton.html": ("/pages/brass-plaques-en.html", "FR", "EN", "English version"),
+    "pages/brass-plaques-en.html": ("/pages/plaques-laiton.html", "EN", "FR", "Version française"),
     "pages/alphabets.html": ("/pages/alphabets-en.html", "FR", "EN", "English version"),
     "pages/alphabets-en.html": ("/pages/alphabets.html", "EN", "FR", "Version française"),
     "pages/contact.html": ("/pages/contact-en.html", "FR", "EN", "English version"),

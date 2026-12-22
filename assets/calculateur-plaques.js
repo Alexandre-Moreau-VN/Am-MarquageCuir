@@ -11,6 +11,7 @@
     var cfg;
     try { cfg = JSON.parse(box.dataset.plaques || '{}'); } catch (e) { return; }
     if (!cfg.epaisseurs) return;
+    var EN = box.dataset.lang === 'en';
 
     var q = function (role) { return box.querySelector('[data-role="' + role + '"]'); };
     var wRange = q('w-range'), wNum = q('w-num');
@@ -63,12 +64,12 @@
     function frPrix(v) {
       return (Math.round(v * 100) % 100 === 0)
         ? String(Math.round(v))
-        : v.toFixed(2).replace('.', ',');
+        : (EN ? v.toFixed(2) : v.toFixed(2).replace('.', ','));
     }
     function fr(v, dec) {
       var s = Number(v).toFixed(dec === undefined ? 1 : dec);
       if (dec === undefined) s = s.replace(/\.0$/, '');
-      return s.replace('.', ',');
+      return EN ? s : s.replace('.', ',');
     }
 
     function update() {
@@ -127,21 +128,26 @@
       var totalFinal = produit + frais + prep + suppOptions;
 
       priceEl.innerHTML = Math.round(totalFinal) + ' €<small>' +
-        (frais ? 'dont ' + frais + ' € de port' : 'port inclus') + '</small>';
+        (frais ? (EN ? 'incl. ' + frais + ' € shipping' : 'dont ' + frais + ' € de port')
+               : (EN ? 'shipping included' : 'port inclus')) + '</small>';
 
-      var txt = 'Préparation du motif ' + prep + ' € · Surface : ' + fr(area, 1) + ' cm² · ' +
-                paliers + ' palier' + (paliers > 1 ? 's' : '') + ' · épaisseur ' + ep.label;
+      var txt = EN
+        ? 'Artwork setup ' + prep + ' € · Area: ' + fr(area, 1) + ' cm² · ' +
+          paliers + ' step' + (paliers > 1 ? 's' : '') + ' · thickness ' + ep.label
+        : 'Préparation du motif ' + prep + ' € · Surface : ' + fr(area, 1) + ' cm² · ' +
+          paliers + ' palier' + (paliers > 1 ? 's' : '') + ' · épaisseur ' + ep.label;
       if (finition && finition.selectedIndex > 0) txt += ' · ' + finition.options[finition.selectedIndex].text;
       var opts = [];
       Array.prototype.forEach.call(box.querySelectorAll('[data-role="option"]'), function (c) {
         if (c.checked) opts.push(c.dataset.label);
       });
       if (opts.length) txt += ' · ' + opts.join(', ');
-      if (n > 1) txt += ' · ' + n + ' plaques (' + Math.round(unit) + ' €/u)';
+      if (n > 1) txt += ' · ' + n + (EN ? ' plates (' : ' plaques (') + Math.round(unit) + ' €/u)';
       if (frais) {
-        txt += ' · +' + frais + ' € de port et d\'emballage (offerts dès ' + liv.seuil_eur + ' €)';
+        txt += EN ? ' · +' + frais + ' € shipping and packaging (free from ' + liv.seuil_eur + ' €)'
+                  : ' · +' + frais + ' € de port et d\'emballage (offerts dès ' + liv.seuil_eur + ' €)';
       } else if (n > 0) {
-        txt += ' · port et emballage offerts';
+        txt += EN ? ' · shipping and packaging included' : ' · port et emballage offerts';
       }
       detailEl.textContent = txt;
 
@@ -150,10 +156,13 @@
         if (frais) {
           var manque = Math.ceil(liv.seuil_eur - produitAvantRemise);
           // n'affiche l'ecart que s'il est a portee : au-dela, c'est decourageant
-          portEl.textContent = 'Port et emballage offerts dès ' + liv.seuil_eur + ' € de plaques' +
-            (manque <= 25 ? ' — il vous manque ' + manque + ' €.' : '.');
+          portEl.textContent = EN
+            ? 'Shipping and packaging free from ' + liv.seuil_eur + ' € of plates' +
+              (manque <= 25 ? ' — ' + manque + ' € to go.' : '.')
+            : 'Port et emballage offerts dès ' + liv.seuil_eur + ' € de plaques' +
+              (manque <= 25 ? ' — il vous manque ' + manque + ' €.' : '.');
         } else {
-          portEl.textContent = 'Port et emballage offerts.';
+          portEl.textContent = EN ? 'Shipping and packaging included.' : 'Port et emballage offerts.';
         }
         portEl.hidden = false;
       }
@@ -161,14 +170,17 @@
       if (portEl && cfg.preparation) {
         var sup = cfg.preparation.par_motif_sup;
         var baseTxt = portEl.textContent;
-        portEl.textContent = baseTxt + ' Motif supplémentaire : +' + sup + ' €, précisé dans le devis.';
+        portEl.textContent = baseTxt + (EN
+          ? ' Additional design: +' + sup + ' €, specified in the quote.'
+          : ' Motif supplémentaire : +' + sup + ' €, précisé dans le devis.');
       }
 
       if (mentionEl) {
         // le rappel des remises figure deja sous le champ Quantite :
         // ici on n'affiche que la remise reellement appliquee
         mentionEl.textContent = remiseAppliquee
-          ? 'Remise de ' + Math.round(remiseAppliquee * 100) + ' % appliquée.'
+          ? (EN ? 'Discount of ' + Math.round(remiseAppliquee * 100) + '% applied.'
+                : 'Remise de ' + Math.round(remiseAppliquee * 100) + ' % appliquée.')
           : '';
         mentionEl.hidden = !remiseAppliquee;
       }
@@ -176,13 +188,13 @@
       // Pas d'origine : les plaques ne sont fabriquees qu'en France.
       // L'epaisseur est portee par le parametre 'ep' : on ne la repete pas
       // dans le nom du produit, sinon le devis affiche « 2 mm 2 mm ».
-      var params = '?produit=' + encodeURIComponent('Plaque laiton gravée') +
+      var params = '?produit=' + encodeURIComponent(EN ? 'Engraved brass plaque' : 'Plaque laiton gravée') +
         '&l=' + W + '&h=' + H + '&qte=' + n + '&prix=' + Math.round(totalFinal) +
         '&ep=' + encodeURIComponent(ep.label) +
         (finition && finition.selectedIndex > 0 ? '&fin=' + encodeURIComponent(finition.options[finition.selectedIndex].text) : '') +
         (opts.length ? '&opt=' + encodeURIComponent(opts.join(', ')) : '') +
         (frais ? '&port=' + frais : '') + (prep ? '&prep=' + prep : '');
-      cta.href = '/pages/contact.html' + params;
+      cta.href = (EN ? '/pages/contact-en.html' : '/pages/contact.html') + params;
     }
 
     update();
